@@ -1,2 +1,3 @@
 # infosec-blog
-Blog with information security posts
+
+See https://infosec.mustiere.me/

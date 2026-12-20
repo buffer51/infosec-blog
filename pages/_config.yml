@@ -24,7 +24,7 @@ description: >-
   Blog with information security posts from Paul Mustière
 domain: infosec.mustiere.me
 url: https://infosec.mustiere.me
-baseurl: /pages
+baseurl: ""
 twitter_username: jekyllrb
 github_username:  jekyll
 

@@ -8,18 +8,17 @@ categories: investigations
 ## Key findings
 
 - A spear phishing email attack aimed at a friend contained a fake attachment image which linked to a Google Drive-like landing page.
-- The attack vector was downloading a preconfigured ScreenConnect installer which would allow the attacker to remote control the machine.
+- The attack vector was a preconfigured ScreenConnect installer masquerading as a Google Drive installer, which would have allowed the attacker to remote control the machine.
 - The attacker used Telegram as a notification channel for the attachement being opened, which provides some insight into attribution.
-- I suspect that altough the original phishing domain is no longer active, the attacker pivoted to use a different domain. The Telegram notification infrastructure appears to remain active.
-
+- Altough the original phishing domain is no longer active,  I suspect the attacker pivoted to use a different domain. The Telegram notification infrastructure appears to remain active.
 
 ## Technical analysis
 
 ### Initial discovery
 
-This spear phishing was brought to my attention by a friend who was the recipient of a phishing-looking email.
+This spear phishing was brought to my attention by a friend who received a suspicious email.
 
-Rather than a blunt cold email, the attacker first inquired via my friend's business website. After an initial exchange, the attacker sent an email which appeared to have a PDF attachment, but was actually a link to `https://prines4[.]com/DrijkwDrive` disguised.
+Rather than a blunt cold email, the attacker first inquired via my friend's business website. After an initial exchange, the attacker sent an email which appeared to have a PDF attachment failing to load, but which was actually a disguised link to `https://prines4[.]com/DrijkwDrive`.
 
 ![Phishing email](/assets/2026-12-20-screenconnect-coin-bureau-spear-phishing-media/phishing-email.png)
 
@@ -30,9 +29,9 @@ My friend forwarded me the email and I started to investigate.
 I started with some passive information gathering about the domain, `prines4[.]com`.
 
 WHOIS information tells us that:
-- the domain was registered from NameCheap, first on 2025/10/16;
-- it's pointing to Cloudfare nameservers;
-- most information has been redacted through Withheld for Privacy LLC.
+- The domain was registered from NameCheap, first on 2025/10/16.
+- It's pointing to Cloudfare nameservers.
+- Most information has been redacted through Withheld for Privacy LLC.
 
 I couldn't find any other information about the domain online.
 
@@ -66,7 +65,7 @@ Looking at the page's HTML and comments, it seemed that if it was a Windows mach
 Exploring the page further, I looked at the inlined JS script:
 - It starts with the check for a Windows machine, and stops early showing the error page if not.
   - The script simply checks for the user agent, which could easily be bypassed.
-- After that, the script sends a Telegram message to a hardcoded channel, with a bot token hardcoded in the script.
+- After that, the script sends a Telegram message to a hardcoded channel, using a bot token hardcoded in the script.
 	- The message contains the time, user agent, platform, and name of the "document" (`DOCUMENT_DRAFT_2026.pdf`) opened.
 - After the Telegram notification is sent, it redirects to `https://prines4[.]com/DrijkwDrive/next.html`.
 
@@ -89,8 +88,8 @@ I proceeded to inspect the next page, `https://prines4[.]com/DrijkwDrive/next.ht
 It showed a fake Google Drive installation page with a download button pointing to `https://prines4[.]com/DrijkwDrive/ScreenConnect.ClientSetup.msi`
 
 The page contained another JS script which had 2 purposes:
-- check if the user is a bot (looking for user agent keywords like `crawler`, `headless`, etc.) and if so disabling the page;
-- automatically starting the download without user interaction.
+- Check if the user is a bot (looking for user agent keywords like `crawler`, `headless`, etc.) and if so disabling the page.
+- Automatically starting the download without user interaction.
 
 ### Installer
 
@@ -294,21 +293,21 @@ Browsing online, I found 2 other Telegram accounts which seemed related: [cbinsi
 
 I was also able to obtain the bot's profile picture, which a reverse image search shows comes from Coin Bureau:
 
-![cbinsiderchat profile picture](/assets/2026-12-20-screenconnect-coin-bureau-spear-phishing-media/telegram-bot-profile-picture.png)
+![cbinsiderchat profile picture](/assets/2026-12-20-screenconnect-coin-bureau-spear-phishing-media/telegram-bot-profile-picture.jpg)
 
 However, this does not prove attribution perfectly. Unfortunately, the ScreenConnect remote control domain being a managed offering from ScreenConnect means it was a dead end.
 
 ## Timeline
 
-2025/10/16 - phishing domain first registered
-2026/12/02 - Preconfigured ScreenConnect installer generated
-2026/12/06 - Initial inquiry on my friend's company website
-2026/12/06-11 - Back-and-forth over email
-2026/12/11 - Email with phishing link received
-2026/12/14 - Initial investigation
-2026/12/20 - Write-up of this report
-2026/12/20 - `prines4[.]com` starts serving invalid SSL certificate for `eirerebaars[.]cc`
-2026/12/21 - `prines4[.]com` no longer has DNS records
+- 2025/10/16 - Phishing domain first registered
+- 2026/12/02 - Preconfigured ScreenConnect installer generated
+- 2026/12/06 - Initial inquiry on my friend's company website
+- 2026/12/06-11 - Back-and-forth over email
+- 2026/12/11 - Email with phishing link received
+- 2026/12/14 - Initial investigation
+- 2026/12/20 - Write-up of this report
+- 2026/12/20 - `prines4[.]com` starts serving invalid SSL certificate for `eirerebaars[.]cc`
+- 2026/12/21 - `prines4[.]com` no longer has DNS records
 
 ## Indicators
 
@@ -319,7 +318,7 @@ Domains:
 
 Accounts:
 - Email:
-  - Crossingham Matilda / crossinghammatilda@gmail[.]com
+  - Matilda Crossingham / crossinghammatilda@gmail[.]com
 - Telegram:
   - vlindafisher / vlindafisher1bot
   - Coin Bureau / cbinsiderchat / cbinsider

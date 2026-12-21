@@ -299,15 +299,17 @@ However, this does not prove attribution perfectly. Unfortunately, the ScreenCon
 
 ## Timeline
 
-- 2025/10/16 - Phishing domain first registered
-- 2026/12/02 - Preconfigured ScreenConnect installer generated
-- 2026/12/06 - Initial inquiry on my friend's company website
-- 2026/12/06-11 - Back-and-forth over email
-- 2026/12/11 - Email with phishing link received
-- 2026/12/14 - Initial investigation
-- 2026/12/20 - Write-up of this report
-- 2026/12/20 - `prines4[.]com` starts serving invalid SSL certificate for `eirerebaars[.]cc`
-- 2026/12/21 - `prines4[.]com` no longer has DNS records
+| Date | Event |
+|---|---|
+| 2025/10/16 | Phishing domain first registered |
+| 2026/12/02 | Preconfigured ScreenConnect installer generated |
+| 2026/12/06 | Initial inquiry on my friend’s company website |
+| 2026/12/06 – 2026/12/11 | Back-and-forth over email |
+| 2026/12/11 | Email with phishing link received |
+| 2026/12/14 | Initial investigation |
+| 2026/12/20 | Write-up of this report |
+| 2026/12/20 | `prines4[.]com` starts serving invalid SSL certificate for eirerebaars[.]cc |
+| 2026/12/21 | `prines4[.]com` no longer has DNS records |
 
 ## Indicators
 

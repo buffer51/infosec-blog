@@ -310,6 +310,7 @@ However, this does not prove attribution perfectly. Unfortunately, the ScreenCon
 | 2026/12/20 | Write-up of this report |
 | 2026/12/20 | `prines4[.]com` starts serving invalid SSL certificate for eirerebaars[.]cc |
 | 2026/12/21 | `prines4[.]com` no longer has DNS records |
+| 2026/12/22 | Notifications to registrars, Cloudflare, SceenConnect, Telegram |
 
 ## Indicators
 
@@ -319,11 +320,12 @@ Domains:
 - Potential related phishing domain: `eirerebaars[.]cc`
 
 Accounts:
-- Email:
+- Phishing email:
   - Matilda Crossingham / crossinghammatilda@gmail[.]com
 - Telegram:
-  - vlindafisher / vlindafisher1bot
-  - Coin Bureau / cbinsiderchat / cbinsider
+  - Bot account: vlindafisher1bot
+  - Main phishing account: cbinsiderchat
+  - Related accounts: Coin Bureau / cbinsider
 
 ScreenConnect installer signatures:
 ```
@@ -361,9 +363,9 @@ Exponent: 65537 (0x10001)
 
 ## Notifications
 
-I intend to notify:
-- NameCheap & NameSilo as the registrars for the phishing domains
-- Withheld for Privacy LLC and PrivacyGuardian.org as the privacy service used for the phishing domains
-- Cloudflare for serving both domains
-- ScreenConnect for managed remote control domain
-- Telegram for the 2 accounts involved
+On 2026/12/22 I notified:
+- NameCheap & NameSilo as the registrars for the phishing domains.
+- Withheld for Privacy LLC and PrivacyGuardian.org as the privacy services used for the phishing domains.
+- Cloudflare for serving both domains.
+- ScreenConnect for managed remote control domain.
+- Telegram for the 2 accounts involved.
